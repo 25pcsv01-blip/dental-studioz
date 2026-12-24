@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinic AI Agents</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16181d;--mute:#667085;--line:#e4e7ec;--accent:#0f766e}
+@media(prefers-color-scheme:dark){:root{--bg:#101216;--card:#181b21;--ink:#eceef2;--mute:#98a2b3;--line:#2b303a;--accent:#2dd4bf}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;align-items:center}
+h1{font-size:19px;margin:0}h2{font-size:14px;margin:0 0 10px}
+main{display:grid;gap:14px;padding:0 20px 30px;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr))}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;max-height:460px}
+.wide{grid-column:1/-1}.stats{display:flex;gap:28px;flex-wrap:wrap}.stats b{display:block;font-size:24px}
+.mute{color:var(--mute);font-size:12px}table{width:100%;border-collapse:collapse}td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+textarea{width:100%}button{cursor:pointer}button.go{background:var(--accent);border-color:var(--accent);color:var(--card)}
+form{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.item{border-top:1px solid var(--line);padding:10px 0}
+pre{white-space:pre-wrap;font:inherit;margin:6px 0}#err{color:#dc2626}
+</style></head><body>
+<header><div><h1 id="name">Clinic AI Agents</h1><span class="mute" id="when"></span></div><span id="err"></span>
+<div id="run"></div></header>
+<main>
+<section class="wide"><div class="stats" id="stats"></div></section>
+<section><h2>Needs you</h2><div id="approvals"></div></section>
+<section><h2>Try the front desk (test a patient message)</h2>
+<form id="f-simulate"><input name="phone" value="+910000000001" required aria-label="Phone"><input name="text" placeholder="Can I come tomorrow?" required aria-label="Message"><button class="go">Send</button></form>
+<div id="messages"></div></section>
+<section class="wide"><h2>Appointments</h2><table id="appointments"></table><div class="mute" id="waitlist"></div></section>
+<section><h2>Treatment plan</h2><form id="f-plan"><select name="patient_id" id="pick" aria-label="Patient"></select><input name="amount" type="number" min="1" placeholder="Quote amount" required><textarea name="description" rows="3" placeholder="Dentist's plan" required></textarea><button class="go">Draft quote</button></form>
+<h2>Review reply</h2><form id="f-review"><select name="stars" aria-label="Stars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><textarea name="review" rows="2" placeholder="Paste a Google review" required></textarea><button>Draft reply</button></form></section>
+<section><h2>Add patient</h2><form id="f-patient"><input name="name" placeholder="Name" required><input name="phone" placeholder="+91..." required><input name="email" type="email" placeholder="Email"><label class="mute">Last visit <input name="last_visit" type="date"></label><input name="travel_min" type="number" placeholder="Travel minutes"><button class="go">Add</button></form>
+<h2>Sterilization log</h2><form id="f-sterilize"><input name="tool_set" placeholder="Tool set" required><input name="staff" placeholder="Staff name" required><button>Log</button></form></section>
+<section><h2>Payments</h2><table id="invoices"></table></section>
+<section><h2>Stock</h2><table id="stock"></table></section>
+<section class="wide"><h2>Agent log</h2><table id="log"></table></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let token = location.hash.slice(1);
+try { token = token || sessionStorage.getItem('t') || ''; sessionStorage.setItem('t', token); } catch (e) {}
+history.replaceState(null, '', location.pathname);
+// el() only ever sets text, so patient-written content cannot inject markup
+function el(tag, text, attrs) { const e = document.createElement(tag); if (text != null) e.textContent = text; Object.assign(e, attrs || {}); return e; }
+function btn(label, fn, cls) { return el('button', label, { onclick: fn, className: cls || '' }); }
+function row(table, cells) { const tr = el('tr'); for (const c of cells) { const td = el('td'); td.append(c ?? ''); tr.append(td); } table.append(tr); }
+function clear(id) { const e = $(id); e.replaceChildren(); return e; }
+async function api(path, data) {
+  const r = await fetch('/api/' + path, { method: data ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: data && JSON.stringify(data) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(r.status === 401 ? 'Open the dashboard using the full link printed in the terminal.' : j.error);
+  return j;
+}
+async function act(name, data) {
+  try { const j = await api(name, data); $('err').textContent = ''; await load(true); return j; }
+  catch (e) { $('err').textContent = e.message; }
+}
+function complete(a) {
+  const amount = prompt('Bill amount (0 for no bill)', '0'); if (amount === null) return;
+  const insurer = +amount > 0 ? prompt('Insurer name (leave empty if the patient pays)', '') : '';
+  if (insurer !== null) act('complete', { id: a.id, amount, insurer });
+}
+async function load(force) {
+  // do not wipe a draft the user is editing
+  if (!force && document.activeElement && document.activeElement.closest('#approvals, #pick')) return;
+  let s; try { s = await api('state'); } catch (e) { $('err').textContent = e.message; return; }
+  $('name').textContent = s.clinic;
+  $('when').textContent = s.now + (s.live ? ' · LIVE: messages are really sent' : ' · DEMO: nothing is sent');
+  const stats = clear('stats'), m = s.summary;
+  for (const [k, v] of [['Booked today', m.booked_today + ' of ' + m.capacity], ['No-shows yesterday', m.no_shows_yesterday], ['Billed yesterday', s.currency + m.billed_yesterday], ['Unpaid', s.currency + m.unpaid_total], ['Needs you', m.needs_you]]) {
+    const d = el('div'); d.append(el('b', v), el('span', k, { className: 'mute' })); stats.append(d); }
+  const ap = clear('approvals'); if (!s.approvals.length) ap.append(el('div', 'Nothing waiting.', { className: 'mute' }));
+  for (const a of s.approvals) {
+    const d = el('div', null, { className: 'item' }); d.append(el('strong', a.title));
+    const editable = a.kind !== 'alert' && a.kind !== 'claim';
+    const box = editable ? el('textarea', a.body, { rows: 5 }) : el('pre', a.body);
+    d.append(box, btn(a.kind === 'alert' ? 'Done' : a.kind === 'claim' ? 'Submitted' : a.kind === 'review_reply' ? 'Posted' : 'Approve and send', () => act('decide', { id: a.id, approve: true, body: editable ? box.value : null }), 'go'), ' ', a.kind === 'alert' ? '' : btn('Reject', () => act('decide', { id: a.id, approve: false })));
+    ap.append(d); }
+  const msg = clear('messages');
+  for (const x of s.messages) { const d = el('div', null, { className: 'item' }); d.append(el('div', `${x.direction === 'in' ? 'From' : 'To'} ${x.phone} · ${x.channel} · ${x.status}`, { className: 'mute' }), el('pre', x.body)); msg.append(d); }
+  const t = clear('appointments');
+  for (const a of s.appointments) row(t, [a.start.replace('T', ' '), 'Chair ' + a.chair, a.name, a.status.replace('_', '-'), a.status === 'booked' ? btn('Arrived', () => act('check_in', { id: a.id })) : a.status === 'arrived' ? btn('Visit done', () => complete(a), 'go') : '']);
+  $('waitlist').textContent = 'Wait list: ' + (s.waitlist.map(w => `${w.name} (${w.travel_min} min)`).join(', ') || 'empty');
+  const pick = $('pick'), keep = pick.value; pick.replaceChildren(...s.patients.map(p => el('option', p.name, { value: p.id }))); if (keep) pick.value = keep;
+  const inv = clear('invoices');
+  for (const i of s.invoices) row(inv, ['#' + i.id, i.name, s.currency + i.amount, i.insurer || 'self', i.status, i.status === 'unpaid' ? btn('Mark paid', () => act('paid', { id: i.id })) : '']);
+  const st = clear('stock');
+  for (const x of s.stock) row(st, [x.item, Math.round(x.qty * 10) / 10, btn('Order received', () => act('received', { item: x.item }))]);
+  const lg = clear('log'); for (const l of s.log) row(lg, [l.ts.replace('T', ' '), l.agent, l.action, l.detail]);
+}
+for (const name of ['simulate', 'plan', 'review', 'patient', 'sterilize']) $('f-' + name).onsubmit = async e => {
+  e.preventDefault(); const f = e.target;
+  if (await act(name, Object.fromEntries(new FormData(f)))) { if (name === 'simulate') f.text.value = ''; else f.reset(); }
+};
+for (const [agent, label] of [['recalls', 'Recalls'], ['no_shows', 'No-shows'], ['plans', 'Plan follow-ups'], ['reviews', 'Reviews'], ['payments', 'Payments'], ['clinic_ops', 'Clinic ops']]) $('run').append(btn('Run ' + label, () => act('run', { agent })), ' ');
+load(true); setInterval(load, 15000);
+</script></body></html>

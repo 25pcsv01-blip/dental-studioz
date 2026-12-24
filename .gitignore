@@ -1,0 +1,6 @@
+.env
+*.db
+*.db-*
+patients.csv
+__pycache__/
+*.zip

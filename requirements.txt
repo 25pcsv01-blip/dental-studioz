@@ -1,0 +1,2 @@
+# Only needed on Windows, which has no built-in time zone database
+tzdata; sys_platform == "win32"
