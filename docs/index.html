@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dental Studioz | Root canal treatment and dental care</title>
-<meta name="description" content="Dental Studioz: root canal treatment and dental services. Open 10 AM to 9 PM. Call 9617553009 or request an appointment.">
+<meta name="description" content="Dental Studioz: root canal treatment and dental services. IIIT Jabalpur. Open Monday to Saturday, 10 AM to 9 PM. Call 9617553009 or request an appointment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ footer a{color:var(--white)}
 <div class="wrap hero">
   <div>
     <h1>Root canal treatment and dental care</h1>
-    <p>Dental Studioz is open from 10 AM to 9 PM, so you can come in before work or after it.</p>
+    <p>Dental Studioz at IIIT Jabalpur is open Monday to Saturday, 10 AM to 9 PM, so you can come in before work or after it.</p>
     <div class="actions"><a class="btn solid" href="#book">Request an appointment</a><a class="btn" href="tel:+919617553009">Call the clinic</a></div>
   </div>
   <svg viewBox="0 0 260 340" role="img" aria-label="Cross-section of a tooth showing its two root canals">
@@ -101,8 +101,8 @@ footer a{color:var(--white)}
 </main>
 <footer><div class="wrap foot">
   <div><h3>Dental Studioz</h3><p>Root canal treatment and dental services.</p></div>
-  <div><h3>Hours</h3><p>10 AM to 9 PM</p></div>
-  <div><h3>Contact</h3><p><a href="tel:+919617553009">9617553009</a></p></div>
+  <div><h3>Hours</h3><p>Monday to Saturday, 10 AM to 9 PM<br>Closed on Sunday</p></div>
+  <div><h3>Contact</h3><p>IIIT Jabalpur<br><a href="tel:+919617553009">9617553009</a></p></div>
 </div></footer>
 <script>
 const WHATSAPP = '919617553009';
@@ -113,6 +113,8 @@ const label = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
 f.date.min = f.date.value = iso(new Date());
 f.date.max = iso(new Date(Date.now() + 29 * 864e5));
 
+const sunday = () => new Date(f.date.value + 'T00:00').getDay() === 0;
+
 function show(hours) {
   times.replaceChildren(Object.assign(document.createElement('legend'), { textContent: 'Time' }));
   for (const h of hours) {
@@ -121,7 +123,7 @@ function show(hours) {
     s.textContent = label(h);
     l.append(i, s); times.append(l);
   }
-  if (!hours.length) times.append('No times left on this day. Choose another day or call us.');
+  if (!hours.length) times.append(sunday() ? 'The clinic is closed on Sunday. Choose another day.' : 'No times left on this day. Choose another day or call us.');
 }
 
 async function load() {
@@ -135,7 +137,7 @@ async function load() {
     show(data.hours);
   } catch (e) {
     const now = new Date(), today = day === iso(now);
-    show([10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].filter(h => !today || h > now.getHours()));
+    show(sunday() ? [] : [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].filter(h => !today || h > now.getHours()));
   }
 }
 
