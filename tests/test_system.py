@@ -150,7 +150,7 @@ class DentalStudioz(unittest.TestCase):
 
     def test_root_canal_and_price_questions(self):
         self.assertIn("free slots", front_desk.handle(self.c, ASHA, "I need a root canal"))
-        self.assertIn("Root canal", front_desk.handle(self.c, ASHA, "how much does RCT cost?"))
+        self.assertIn("Dentures", front_desk.handle(self.c, ASHA, "how much does RCT cost?"))
 
     def test_evening_no_show_is_still_handled(self):
         self.c.fixed_now = datetime(2027, 1, 4, 20, 30)
@@ -159,7 +159,7 @@ class DentalStudioz(unittest.TestCase):
 
 class WebsiteBooking(Base):
     def form(self, **change):
-        return {"name": "Test Person", "phone": "98765 43210", "service": "Root canal treatment",
+        return {"name": "Test Person", "phone": "98765 43210", "service": "Dentures",
                 "date": "2027-01-05", "hour": "11", "consent": "on", **change}
 
     def test_request_books_only_after_approval(self):

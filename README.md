@@ -1,6 +1,6 @@
 # Dental Studioz: Clinic AI Agents
 
-Set up for 10 AM to 9 PM and 3 chairs. Settings are in `.env` (a hidden file on Mac/Linux).
+Set up for 10 AM to 10 PM and 3 chairs. Settings are in `.env` (a hidden file on Mac/Linux).
 It starts in demo mode.
 
 Seven agents and a manager that run a clinic's admin, modelled on ReStructure AI's short
@@ -21,7 +21,7 @@ Seven agents and a manager that run a clinic's admin, modelled on ReStructure AI
 - **Served by the clinic server:** visitors pick from free times. Each request waits under
   *Needs you* until staff approve it.
 - **On static hosting such as GitHub Pages:** the form opens WhatsApp with the request filled in,
-  to 9617553009, so that number must be on WhatsApp. It cannot see which times are free.
+  to 9039369215, so that number must be on WhatsApp. It cannot see which times are free.
 
 ## Run it on a cloud server (stays on, with HTTPS)
 

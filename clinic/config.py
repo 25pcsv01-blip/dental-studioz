@@ -15,8 +15,8 @@ def load_env(path=ROOT / ".env"):
 
 DEFAULTS = {
     "CLINIC_NAME": "Dental Studioz", "CLINIC_ADDRESS": "", "CLINIC_PHONE": "", "CLOSED_DAYS": "",
-    "SERVICES": "Root canal treatment and general dental services", "CLINIC_TIMEZONE": "Asia/Kolkata", "CURRENCY": "₹",
-    "OPEN_HOUR": "10", "CLOSE_HOUR": "21", "QUIET_START": "21", "QUIET_END": "9", "CHAIRS": "3", "RECALL_MONTHS": "6",
+    "SERVICES": "Dentures, dental implants, children's dentistry and general dental care", "CLINIC_TIMEZONE": "Asia/Kolkata", "CURRENCY": "₹",
+    "OPEN_HOUR": "10", "CLOSE_HOUR": "22", "QUIET_START": "21", "QUIET_END": "9", "CHAIRS": "3", "RECALL_MONTHS": "6",
     "NOSHOW_MINUTES": "15", "UPI_ID": "", "REVIEW_LINK": "https://g.page/r/YOUR-CLINIC/review",
     "MODE": "demo", "ADMIN_TOKEN": "", "HOST": "127.0.0.1", "PORT": "8000",
     "ANTHROPIC_API_KEY": "", "CLAUDE_MODEL": "claude-haiku-5-5",

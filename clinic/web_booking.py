@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta
 from .core import FMT, nice
 
 AGENT = "front_desk"
-SERVICES = ("Root canal treatment", "General dental visit")
+SERVICES = ("General dental visit", "Dentures", "Dental implants", "Children's dentistry")
 PER_HOUR_PER_VISITOR = 4
 MAX_WAITING = 40
 _recent = {}

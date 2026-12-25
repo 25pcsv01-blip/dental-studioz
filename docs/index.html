@@ -3,116 +3,325 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dental Studioz | Root canal treatment and dental care</title>
-<meta name="description" content="Dental Studioz: root canal treatment and dental services. IIIT Jabalpur. Open Monday to Saturday, 10 AM to 9 PM. Call 9617553009 or request an appointment.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<title>Dental Studioz | Dental clinic in Wright Town, Jabalpur</title>
+<meta name="description" content="Dentures, dental implants and children's dentistry in Wright Town, Jabalpur. Open Monday to Saturday, 10 AM to 10 PM. Call 90393 69215.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#10324a;--enamel:#f5fafa;--white:#fff;--water:#d5ecec;--teal:#0c6b70;--percha:#e2766b;--line:#bcd8da}
-*{box-sizing:border-box}
+body{margin:0;background:#F3F8F7}
+a{color:#0B5F55}a:hover{color:#08463F}
+a:focus-visible,canvas:focus-visible{outline:3px solid #F2A541;outline-offset:3px}
+.lift{transition:transform .35s ease,box-shadow .35s ease}
+.lift:hover{transform:perspective(900px) rotateX(5deg) rotateY(-5deg) translateY(-6px);box-shadow:0 24px 40px rgba(8,45,48,.16)}
+@media (prefers-reduced-motion: reduce){.lift{transition:none}.lift:hover{transform:none}}
+</style>
+<style>
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--enamel);color:var(--ink);font:18px/1.55 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
-h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:700;letter-spacing:-.02em}
-h2{font-size:clamp(1.7rem,3.5vw,2.5rem)}h3{font-size:1.2rem}
-p{margin:0 0 1em;max-width:62ch}
-a{color:var(--teal)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}
-.brand{font-size:1.35rem;margin:0}
-.btn{display:inline-block;font:600 1rem "Source Sans 3",system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:10px 22px;color:var(--ink);background:transparent;cursor:pointer}
-.btn.solid{background:var(--ink);color:var(--white)}
-:focus-visible{outline:3px solid var(--percha);outline-offset:3px}
-.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;padding-block:40px 72px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.hero svg{width:100%;max-width:360px;justify-self:center}
-.rct{background:var(--water);padding:68px 0}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:28px 0 0;padding:0;list-style:none;border-top:3px solid var(--ink)}
-.steps li{padding:18px 18px 0 0}
-.steps b{display:block;font:700 1.15rem "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:4px}
-.steps li::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--percha);margin:-27px 0 14px}
-#book{padding:72px 0}
-.book{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start}
-form{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:14px}
-label{display:grid;gap:4px;font-weight:600}
-input,select{font:inherit;color:inherit;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
-.check{display:flex;gap:10px;align-items:start;font-weight:400;font-size:.95rem}.check input{width:auto;margin-top:6px}
+form{flex:1 1 420px;min-width:0;background:#fff;border:1px solid #D5E5E2;border-radius:24px;padding:28px;display:grid;gap:14px}
+form label{display:grid;gap:4px;font-weight:600}
+input,select{font:inherit;color:inherit;background:#fff;border:1px solid #B9D3CF;border-radius:8px;padding:11px 12px;width:100%;min-width:0;box-sizing:border-box}
+.check{display:flex;gap:10px;align-items:start;font-weight:400;font-size:15px}.check input{width:auto;margin-top:4px}
 .trap{position:absolute;left:-9999px}
 #times{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
 #times legend{font-weight:600;padding:0;margin-bottom:6px}
 #times label{display:block;font-weight:400}
 #times input{position:absolute;opacity:0;width:1px}
-#times span{display:block;border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer}
-#times input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--white)}
-#times input:focus-visible+span{outline:3px solid var(--percha)}
+#times span{display:block;border:1px solid #B9D3CF;border-radius:8px;padding:9px 13px;cursor:pointer}
+#times input:checked+span{background:#082D30;border-color:#082D30;color:#fff}
+#times input:focus-visible+span,#send:focus-visible{outline:3px solid #F2A541}
+#send{font:inherit;font-weight:600;border:0;border-radius:999px;padding:15px;background:#082D30;color:#fff;cursor:pointer}
 #result{font-weight:600;min-height:1.5em;margin:0}
-footer{background:var(--ink);color:var(--white);padding:52px 0}
-footer a{color:var(--white)}
-.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
-@media(max-width:760px){.hero,.book,.foot{grid-template-columns:1fr}.hero svg{max-width:230px}.steps{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--ink)}.steps li{padding:0 0 18px 20px;position:relative}.steps li::before{position:absolute;left:-8px;top:6px;margin:0}header .btn{padding:7px 14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><p class="brand">Dental Studioz</p><a class="btn" href="tel:+919617553009">Call 9617553009</a></div></header>
-<main>
-<div class="wrap hero">
-  <div>
-    <h1>Root canal treatment and dental care</h1>
-    <p>Dental Studioz at IIIT Jabalpur is open Monday to Saturday, 10 AM to 9 PM, so you can come in before work or after it.</p>
-    <div class="actions"><a class="btn solid" href="#book">Request an appointment</a><a class="btn" href="tel:+919617553009">Call the clinic</a></div>
+<div style="font-family: Inter, system-ui, sans-serif; color: #10292C; background: #F3F8F7">
+
+<header style="background: #082D30; color: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <img src="data:image/jpeg;base64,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" alt="Dental Studioz logo" style="width: 56px; height: 56px; box-sizing: border-box; padding: 4px; object-fit: contain; background: #FFFFFF; border-radius: 12px">
+      <div>
+        <div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700">Dental Studioz</div>
+        <div lang="hi" style="font-family: 'Noto Sans Devanagari', sans-serif; font-size: 14px; color: #B9D6D2">डेन्टल स्टूडियोज़ · दाँत का दवाखाना</div>
+      </div>
+    </div>
+    <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 16px; font-weight: 500">
+      <a href="#services" style="color: #D7ECE8; text-decoration: none; padding: 12px 0">Services</a>
+      <a href="#doctors" style="color: #D7ECE8; text-decoration: none; padding: 12px 0">Doctors</a>
+      <a href="#book" style="color: #D7ECE8; text-decoration: none; padding: 12px 0">Book</a>
+      <a href="#visit" style="color: #D7ECE8; text-decoration: none; padding: 12px 0">Visit</a>
+      <a href="tel:+919039369215" style="color: #082D30; background: #7FE3CB; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-weight: 600">Call 90393 69215</a>
+    </nav>
   </div>
-  <svg viewBox="0 0 260 340" role="img" aria-label="Cross-section of a tooth showing its two root canals">
-    <path d="M40 40C70 12 105 38 130 38S190 12 220 40c26 30 16 90-4 130-14 30-12 70-24 130-6 28-30 30-36 0l-14-76c-4-22-20-22-24 0l-14 76c-6 30-30 28-36 0-12-60-10-100-24-130C24 130 14 70 40 40Z" fill="#fff" stroke="#10324a" stroke-width="5"/>
-    <path d="M62 68c22-16 46 2 68 2s46-18 68-2c14 22 4 66-10 92H72c-14-26-24-70-10-92Z" fill="#d5ecec"/>
-    <path d="M98 100q16 12 32 2q16 10 32-2q10 26-4 48h-56q-14-22-4-48Z" fill="#e2766b"/>
-    <path d="M110 146q-6 60-26 140M150 146q6 60 26 140" fill="none" stroke="#e2766b" stroke-width="11" stroke-linecap="round"/>
-  </svg>
-</div>
-<section class="rct"><div class="wrap">
-  <h2>What happens in a root canal</h2>
-  <p>It treats the soft tissue inside a tooth when that tissue is inflamed or infected, so the tooth can often be kept. The number of visits depends on the tooth.</p>
-  <ol class="steps">
-    <li><b>Examine</b>The dentist checks the tooth, usually with an X-ray, and explains the options.</li>
-    <li><b>Clean</b>With the area numbed, the affected tissue is removed and the canals are cleaned.</li>
-    <li><b>Fill</b>The canals are filled and sealed.</li>
-    <li><b>Restore</b>The tooth is rebuilt with a filling, and often a crown.</li>
-  </ol>
-</div></section>
-<section id="book"><div class="wrap book">
-  <div>
-    <h2>Request an appointment</h2>
-    <p id="how">Send us your preferred day and time on WhatsApp. The clinic will reply to confirm.</p>
-    <p>For severe pain, swelling or bleeding, call us. If it is an emergency, call 112.</p>
-    <p>We also offer general dental services. Call to ask about a particular treatment.</p>
+</header>
+
+<section style="background: #082D30; color: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+    <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <div style="align-self: flex-start; border: 1px solid #2F6166; border-radius: 999px; padding: 8px 16px; font-size: 15px; color: #D7ECE8" id="status">Mon to Sat, 10 AM to 10 PM</div>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(42px, 6vw, 76px); line-height: 1.04; font-weight: 700; letter-spacing: -0.02em">Care for every smile, young and old.</h1>
+      <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #B9D6D2; max-width: 520px">Dentures, dental implants and children&#39;s dentistry in Wright Town, Jabalpur. Open Monday to Saturday, 10 AM to 10 PM.</p>
+      <div style="align-self: flex-start; background: #F2C14E; color: #2A1D00; border-radius: 12px; padding: 12px 18px; font-weight: 600">Free consultation every Friday</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <a href="#book" style="background: #7FE3CB; color: #082D30; text-decoration: none; font-weight: 600; font-size: 18px; padding: 17px 28px; border-radius: 999px">Request an appointment</a>
+        <a href="#doctors" style="color: #FFFFFF; border: 1px solid #5B8B8F; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 28px; border-radius: 999px">Meet our doctors</a>
+      </div>
+    </div>
+    <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px">
+      <canvas id="tooth" tabindex="0" role="img" aria-label="3D model of a molar tooth. Drag or use the arrow keys to turn it." style="width: 100%; max-width: 540px; aspect-ratio: 1 / 1; cursor: grab; touch-action: pan-y"></canvas>
+      <div style="font-size: 14px; color: #9CC3BF">Drag the tooth to turn it</div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-direction: column; gap: 32px">
+  <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.15">Services</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+    <div class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E2; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+      <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Dentures</h3>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #466063">Full and partial sets of teeth, fitted and adjusted for comfortable eating and speaking.</p>
+    </div>
+    <div class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E2; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+      <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Dental implants</h3>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #466063">Fixed replacements for missing teeth. The dentist checks whether an implant suits you.</p>
+    </div>
+    <div class="lift" style="background: #FFFFFF; border: 1px solid #D5E5E2; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+      <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Children&#39;s dentistry</h3>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #466063">Gentle dental care for children, from first check-ups onwards.</p>
+    </div>
+  </div>
+</section>
+
+<section id="doctors" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-direction: column; gap: 32px">
+  <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.15">Our doctors</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+    <div class="lift" style="background: #082D30; color: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+      <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Dr. Monika Khatri</h3>
+      <div style="font-weight: 600; color: #7FE3CB">BDS, MDS</div>
+      <div style="font-size: 17px; color: #C5DEDB">Denture specialist and implantologist</div>
+      <div style="font-size: 14px; color: #9CC3BF">DCI no. A-2408</div>
+    </div>
+    <div class="lift" style="background: #082D30; color: #FFFFFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+      <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Dr. Neetu Khatri</h3>
+      <div style="font-weight: 600; color: #7FE3CB">BDS, MDS</div>
+      <div style="font-size: 17px; color: #C5DEDB">Children&#39;s dentistry specialist</div>
+      <div style="font-size: 14px; color: #9CC3BF">DCI no. A-08618</div>
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+    <div style="background: #FFFFFF; border: 1px solid #D5E5E2; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+      <strong style="font-size: 18px">Dr. Sanjay Chhatani</strong>
+      <span style="font-size: 15px; line-height: 1.5; color: #466063">Senior dental surgeon and implantologist</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #D5E5E2; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+      <strong style="font-size: 18px">Dr. Gaurav Agrawal</strong>
+      <span style="font-size: 15px; line-height: 1.5; color: #466063">MBBS, MD (Forensic Medicine), LLB · Medico-legal expert</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #D5E5E2; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+      <strong style="font-size: 18px">Adv. Poonam Khatri</strong>
+      <span style="font-size: 15px; line-height: 1.5; color: #466063">CS, CA, LLB</span>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+  <div style="flex: 1 1 300px">
+    <h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.15">Request an appointment</h2>
+    <p id="how" style="font-size: 18px; line-height: 1.6">Send your preferred day and time on WhatsApp. The clinic will reply to confirm.</p>
+    <p style="font-size: 16px; line-height: 1.6; color: #466063">For severe pain, swelling or bleeding, call us. If it is an emergency, call 112.</p>
   </div>
   <form id="f">
     <label>Your name<input name="name" autocomplete="name" required maxlength="60"></label>
     <label>Mobile number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="10-digit number" pattern="(\+91[ \-]?)?[6-9][0-9]{4} ?[0-9]{5}"></label>
-    <label>Treatment<select name="service"><option>Root canal treatment</option><option>General dental visit</option></select></label>
+    <label>Treatment<select name="service"><option>General dental visit</option><option>Dentures</option><option>Dental implants</option><option>Children's dentistry</option></select></label>
     <label>Day<input name="date" type="date" required></label>
     <fieldset id="times"><legend>Time</legend></fieldset>
     <label class="trap" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
     <label class="check"><input type="checkbox" name="consent" required>I agree that the clinic may contact me about this appointment.</label>
-    <button class="btn solid">Send request</button>
+    <button id="send">Send request</button>
     <p id="result" role="status"></p>
   </form>
-</div></section>
-</main>
-<footer><div class="wrap foot">
-  <div><h3>Dental Studioz</h3><p>Root canal treatment and dental services.</p></div>
-  <div><h3>Hours</h3><p>Monday to Saturday, 10 AM to 9 PM<br>Closed on Sunday</p></div>
-  <div><h3>Contact</h3><p>IIIT Jabalpur<br><a href="tel:+919617553009">9617553009</a></p></div>
-</div></footer>
+</section>
+
+<section id="visit" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
+  <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.15">Visit the clinic</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+    <div style="background: #FFFFFF; border: 1px solid #D5E5E2; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px; font-size: 18px">
+      <div style="display: flex; justify-content: space-between; gap: 16px"><span>Monday to Saturday</span><strong>10 AM to 10 PM</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 16px"><span>Sunday</span><strong>Closed</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 16px"><span>Friday</span><strong>Free consultation</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 16px"><span>Dental chairs</span><strong>3</strong></div>
+    </div>
+    <div style="background: #082D30; color: #FFFFFF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+      <div style="font-size: 18px; line-height: 1.6; color: #C5DEDB">Jai Shrikrishna Tower, near Hi-Tech MRI, opposite Blue Stone showroom, Wright Town, Jabalpur 482002</div>
+      <a href="tel:+919039369215" style="color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; text-decoration: none">90393 69215</a>
+      <div style="font-size: 16px; color: #C5DEDB">Clinic: <a href="tel:+917614055622" style="color: #FFFFFF">0761-4055622</a> · <a href="tel:+917771080124" style="color: #FFFFFF">77710 80124</a></div>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Dental+Studioz+Jai+Shrikrishna+Tower+Wright+Town+Jabalpur" style="background: #7FE3CB; color: #082D30; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px">Find us on Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer style="background: #082D30; color: #9CC3BF; padding: 32px 24px; text-align: center; font-size: 14px">Dental Studioz · Wright Town, Jabalpur · 90393 69215</footer>
+</div>
 <script>
-const WHATSAPP = '919617553009';
+class Tooth {
+  constructor(cv) { this.yaw = 0.6; this.pitch = 0.16; this.dragging = false; this.canvas = cv; this.start(); }
+  stop() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    if (this.cleanup) this.cleanup();
+    this.cleanup = null;
+  }
+  start() {
+    const cv = this.canvas;
+    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
+    if (!gl) { this.fallback(cv); return; }
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `
+precision highp float;
+uniform vec2 res; uniform float yaw; uniform float pitch;
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float cone(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(r1,r2,h);}
+float map(vec3 p){
+  float w=1.+.13*clamp(p.y-.25,-.6,.6);
+  vec3 q=vec3(p.x/w,p.y-.38,p.z/(w*.9));
+  vec3 d=abs(q)-vec3(.42,.20,.36);
+  float crown=length(max(d,0.))+min(max(d.x,max(d.y,d.z)),0.)-.24;
+  vec3 c=vec3(abs(p.x)-.34,p.y-.78,abs(p.z)-.27);
+  crown=smin(crown,length(c)-.19,.16);
+  float g1=length(vec2(p.x,p.y-.95))-.05;
+  float g2=length(vec2(p.z,p.y-.95))-.04;
+  crown=-smin(-crown,min(g1,g2),.14);
+  float x=abs(p.x);
+  float r=cone(vec3(x,p.y,p.z),vec3(.27,.12,0.),vec3(.42,-.45,0.),.27,.18);
+  r=smin(r,cone(vec3(x,p.y,p.z),vec3(.42,-.45,0.),vec3(.30,-1.05,0.),.18,.055),.06);
+  return smin(crown,r,.17)*.85;
+}
+vec3 rot(vec3 v){
+  float c=cos(pitch),s=sin(pitch); v=vec3(v.x,c*v.y-s*v.z,s*v.y+c*v.z);
+  c=cos(yaw); s=sin(yaw); return vec3(c*v.x+s*v.z,v.y,-s*v.x+c*v.z);
+}
+void main(){
+  vec2 uv=(gl_FragCoord.xy*2.-res)/res.y;
+  vec3 ro=rot(vec3(0.,0.,5.)), rd=rot(normalize(vec3(uv*1.32,-5.)));
+  float t=2.5, near=1e3; bool hit=false;
+  for(int i=0;i<96;i++){
+    float h=map(ro+rd*t);
+    near=min(near,h/t);
+    if(h<.0012){hit=true;break;}
+    t+=h; if(t>8.)break;
+  }
+  float px=2.6/(5.*res.y);
+  float a=hit?1.:clamp(1.-near/(px*1.5),0.,1.);
+  float halo=exp(-2.6*dot(uv,uv))*.20;
+  vec3 col=vec3(.80,.86,.84);
+  if(hit){
+    vec3 p=ro+rd*t; vec2 e=vec2(.002,0.);
+    vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));
+    vec3 l=rot(normalize(vec3(-.5,.7,.6)));
+    float dif=clamp(dot(n,l)*.5+.5,0.,1.);
+    float ao=clamp(map(p+n*.14)/.12,0.,1.);
+    float spe=pow(clamp(dot(reflect(rd,n),l),0.,1.),28.);
+    float fre=pow(1.-clamp(dot(n,-rd),0.,1.),3.);
+    vec3 enamel=mix(vec3(.93,.84,.68),vec3(.99,.98,.94),smoothstep(-.35,.45,p.y));
+    col=enamel*(.34+.70*dif*dif)*(.62+.38*ao)+spe*.45+fre*vec3(.35,.75,.68)*.55;
+  }
+  vec3 glow=vec3(.50,.89,.80);
+  float outA=a+halo*(1.-a);
+  gl_FragColor=vec4(col*a+glow*halo*(1.-a),outA);
+}`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { this.fallback(cv); return; }
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uRes = gl.getUniformLocation(pr, 'res'), uYaw = gl.getUniformLocation(pr, 'yaw'), uPitch = gl.getUniformLocation(pr, 'pitch');
+
+    const draw = () => {
+      const k = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = Math.max(1, Math.round(cv.clientWidth * k)), h = Math.max(1, Math.round(cv.clientHeight * k));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uRes, w, h); gl.uniform1f(uYaw, this.yaw); gl.uniform1f(uPitch, this.pitch);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = true, last = 0;
+    const loop = (now) => {
+      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      if (!this.dragging) this.yaw += dt * 0.45;
+      draw();
+      this.raf = requestAnimationFrame(loop);
+    };
+    const sync = () => {
+      if (this.raf) cancelAnimationFrame(this.raf);
+      this.raf = null; last = 0;
+      draw();
+      if (visible && !still.matches) this.raf = requestAnimationFrame(loop);
+    };
+
+    let lx = 0, ly = 0;
+    const turn = (dx, dy) => {
+      this.yaw -= dx; this.pitch = Math.max(-0.7, Math.min(0.9, this.pitch - dy));
+      if (!this.raf) draw();
+    };
+    const down = (e) => { this.dragging = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; };
+    const move = (e) => { if (!this.dragging) return; turn((e.clientX - lx) * 0.01, -(e.clientY - ly) * 0.008); lx = e.clientX; ly = e.clientY; };
+    const up = () => { this.dragging = false; cv.style.cursor = 'grab'; };
+    const key = (e) => {
+      const m = { ArrowLeft: [0.2, 0], ArrowRight: [-0.2, 0], ArrowUp: [0, 0.12], ArrowDown: [0, -0.12] }[e.key];
+      if (m) { e.preventDefault(); turn(m[0], m[1]); }
+    };
+    cv.addEventListener('pointerdown', down);
+    cv.addEventListener('pointermove', move);
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+    cv.addEventListener('keydown', key);
+    still.addEventListener('change', sync);
+    const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); });
+    io.observe(cv);
+    const ro = new ResizeObserver(() => draw());
+    ro.observe(cv);
+    this.cleanup = () => {
+      cv.removeEventListener('pointerdown', down);
+      cv.removeEventListener('pointermove', move);
+      cv.removeEventListener('pointerup', up);
+      cv.removeEventListener('pointercancel', up);
+      cv.removeEventListener('keydown', key);
+      still.removeEventListener('change', sync);
+      io.disconnect(); ro.disconnect();
+    };
+    sync();
+  }
+  fallback(cv) {
+    const g = cv.getContext('2d');
+    if (!g) return;
+    cv.width = 540; cv.height = 540;
+    g.fillStyle = '#F4F1E8';
+    g.fill(new Path2D('M150 130C190 90 235 130 270 130S350 90 390 130C440 185 405 270 385 320C370 370 368 455 335 455C305 455 310 345 270 345S235 455 205 455C172 455 170 370 155 320C135 270 100 185 150 130Z'));
+  }
+}
+new Tooth(document.getElementById('tooth'));
+
+const ist = new Date(Date.now() + 330 * 60000);
+document.getElementById('status').textContent =
+  ist.getUTCDay() !== 0 && ist.getUTCHours() >= 10 && ist.getUTCHours() < 22 ? 'Open now, until 10 PM' : 'Closed now · Mon to Sat, 10 AM to 10 PM';
+
+const WHATSAPP = '919039369215';
 const f = document.getElementById('f'), times = document.getElementById('times'), result = document.getElementById('result');
-let online = false;  // true when this page is served by the clinic server
+let online = false;  // true when the page is served by the clinic server, so the agents take the request
 const iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const label = h => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
 f.date.min = f.date.value = iso(new Date());
 f.date.max = iso(new Date(Date.now() + 29 * 864e5));
-
 const sunday = () => new Date(f.date.value + 'T00:00').getDay() === 0;
 
 function show(hours) {
@@ -137,7 +346,7 @@ async function load() {
     show(data.hours);
   } catch (e) {
     const now = new Date(), today = day === iso(now);
-    show(sunday() ? [] : [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].filter(h => !today || h > now.getHours()));
+    show(sunday() ? [] : [10,11,12,13,14,15,16,17,18,19,20,21].filter(h => !today || h > now.getHours()));
   }
 }
 
@@ -149,7 +358,7 @@ f.addEventListener('submit', async e => {
   if (!online) {
     const text = `Hello Dental Studioz, I am ${d.name} (${d.phone}). I would like an appointment for ${d.service} on ${d.date} at ${label(+d.hour)}.`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    result.textContent = 'WhatsApp is opening. Press send there, or call 9617553009.';
+    result.textContent = 'WhatsApp is opening. Press send there, or call 90393 69215.';
     return;
   }
   result.textContent = 'Sending…';
@@ -160,7 +369,7 @@ f.addEventListener('submit', async e => {
     f.reset(); f.date.value = f.date.min; await load();
     result.textContent = 'Request sent. The clinic will confirm your time.';
   } catch (err) {
-    result.textContent = `${err.message || 'The request did not go through.'} You can also call 9617553009.`;
+    result.textContent = `${err.message || 'The request did not go through.'} You can also call 90393 69215.`;
   }
 });
 load();
