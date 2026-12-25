@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Studioz agents live</title>
+<meta name="claude:search" content="A practice page where seven dental clinic agents work on made-up patients. Chat as a patient with the front desk, press Run on any agent, and approve its drafts while a live feed shows each step. Nothing is sent to anyone.">
+<style>
+:root{--bg:#F3F8F7;--card:#fff;--ink:#10292C;--mute:#52696C;--line:#D5E5E2;--deep:#082D30;--mint:#7FE3CB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:16px}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;color:#B9D6D2;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wide{grid-column:1/-1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+h2{margin:0 0 10px;font-size:16px}
+button,input,select{font:inherit;color:inherit;border:1px solid #B9D3CF;background:#fff;border-radius:10px;padding:9px 12px;min-height:42px;max-width:100%}
+button{cursor:pointer;font-weight:600}button.go{background:var(--deep);border-color:var(--deep);color:#fff}
+button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F2A541}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row input[type=text]{flex:1 1 160px;min-width:0}
+.scroll{max-height:320px;overflow:auto;overflow-wrap:anywhere}
+.agent{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+.agent div{min-width:0}.agent small{display:block;color:var(--mute)}
+.agent.busy{background:#E3F7F1}.agent button{flex:none}
+.msg{margin:8px 0;padding:8px 11px;border-radius:12px;background:#E3F7F1;white-space:pre-line;max-width:92%}
+.msg.in{background:#EDEFF0;margin-left:auto}.msg small{display:block;color:var(--mute);font-size:12px}
+.item{border-top:1px solid var(--line);padding:10px 0}.item p{margin:4px 0 8px;white-space:pre-line;color:var(--mute)}
+#feed div{padding:6px 0;border-top:1px solid var(--line)}#feed b{color:#0B7A6C}
+.out{overflow-wrap:anywhere}.out p{margin:4px 0 8px;white-space:pre-line}.out .row{margin-bottom:10px}
+.mute{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>Dental Studioz · agents at work</h1><p>Practice copy with made-up patients. Nothing is sent to anyone. <span id="clock"></span></p></header>
+<main>
+<section class="wide"><h2>Run the other six agents</h2><p class="mute">Each one shows what it did right under its name.</p><button id="all" class="go">Run all six</button><div id="agents"></div></section>
+<section class="wide"><h2>What is happening now</h2><div id="feed" class="scroll" role="status" aria-live="polite"></div></section>
+<section><h2>Talk to the front desk as a patient</h2>
+  <div class="row"><select id="who" aria-label="Patient"></select></div>
+  <div id="chat" class="scroll"></div>
+  <form id="say" class="row"><input type="text" id="text" placeholder="Type a message" aria-label="Message" autocomplete="off"><button class="go">Send</button></form>
+  <div class="row" id="chips" style="margin-top:8px"></div>
+</section>
+<section><h2>Needs your approval</h2><div id="needs" class="scroll"></div></section>
+<section><h2>Today and ahead</h2><div id="appts" class="scroll"></div>
+  <div class="row" style="margin-top:10px"><button id="reset">Start again</button></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function btn(label, fn, cls) { const b = el('button', label, cls); b.type = 'button'; b.onclick = fn; return b; }
+const HOUR = 36e5, DAY = 864e5;
+const when = t => new Date(t).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+let db, cap = null, out = [];
+
+function fresh() {
+  const now = Date.now();
+  const P = (name, lastDays, travel) => ({ name, last: now - lastDays * DAY, travel });
+  db = {
+    patients: [P('Asha Verma', 210, 12), P('Rohit Sharma', 60, 8), P('Meera Iyer', 250, 40), P('Kabir Khan', 120, 10), P('Neha Gupta', 190, 25), P('Arjun Nair', 30, 15)],
+    appts: [], wait: ['Meera Iyer', 'Kabir Khan'], offer: null, choices: {}, needs: [], chat: [],
+    stock: { item: 'Masks (box)', qty: 3 }, done: {}
+  };
+  const [first] = slots(2);
+  db.appts.push({ name: 'Asha Verma', at: now - 20 * 60000, status: 'booked' });
+  db.appts.push({ name: 'Rohit Sharma', at: first, status: 'booked' });
+}
+// Next free clinic hours: 10 AM to 10 PM, Sunday closed, 3 chairs
+function slots(n) {
+  const out = []; const d = new Date(); d.setMinutes(0, 0, 0);
+  while (out.length < n) {
+    d.setTime(d.getTime() + HOUR);
+    if (d.getDay() === 0 || d.getHours() < 10 || d.getHours() > 21) continue;
+    if (db.appts.filter(a => a.at === d.getTime() && a.status === 'booked').length < 3) out.push(d.getTime());
+  }
+  return out;
+}
+
+function quietly(f) { const keep = cap; cap = null; f(); cap = keep; }
+function into(i, f) { cap = out[i]; f(); cap = null; }
+function feed(agent, what) {
+  if (cap && what !== 'working…') cap.push({ line: what });
+  const line = el('div'); line.append(el('b', agent + ': '), what);
+  $('feed').prepend(line);
+}
+function send(name, text, agent) {
+  db.chat.push({ name, text, out: true });
+  if (cap) cap.push({ to: name, text });
+  if (agent) quietly(() => feed(agent, 'message to ' + name));
+}
+function need(agent, title, body, label, done) {
+  const n = { agent, title, body, label, done };
+  db.needs.unshift(n);
+  if (cap) cap.push({ need: n });
+  quietly(() => feed(agent, 'waiting for your approval: ' + title));
+}
+
+function reply(name, text) {
+  const t = text.toLowerCase().trim().replace(/[.!]+$/, '');
+  const mine = () => db.appts.find(a => a.name === name && a.status === 'booked' && a.at > Date.now());
+  if (/bleed|unbearable|severe|swell|faint|unconscious|accident|emergency|khoon|bahut dard/.test(t)) {
+    need('Front desk', 'URGENT: call ' + name + ' now', text, 'Called', () => feed('Front desk', 'staff called ' + name));
+    return 'This may be urgent. Please call 112 or go to the nearest hospital now. I have alerted our staff to call you.';
+  }
+  if (db.offer && db.offer.name === name && /^(yes|y|ok|haan|no|n|nahi)$/.test(t)) {
+    const o = db.offer; db.offer = null;
+    if (/^n/.test(t)) return "No problem. You're still on the list.";
+    db.appts.push({ name, at: o.at, status: 'booked' }); db.wait = db.wait.filter(w => w !== name);
+    feed('No-shows', 'free chair filled by ' + name);
+    return `It's yours: ${when(o.at)}. See you soon!`;
+  }
+  const pick = db.choices[name];
+  if (pick && /^[123]$/.test(t)) {
+    const at = pick[t - 1]; delete db.choices[name];
+    db.appts.push({ name, at, status: 'booked' }); feed('Front desk', `booked ${name} for ${when(at)}`);
+    return `Booked: ${when(at)} at Dental Studioz. Reply CANCEL if you can't make it.`;
+  }
+  if (/medicine|tablet|antibiotic|painkiller|dose|pain|hurt|fever|infection|dard|dawai/.test(t) && !/book|appointment|cancel/.test(t)) {
+    need('Front desk', 'Medical question from ' + name, text, 'Called', () => feed('Front desk', 'dentist called ' + name));
+    return "I can't give medical advice. I've asked our dentist's team to call you. Reply BOOK to pick a time too.";
+  }
+  if (/complain|worst|terrible|rude|refund|unhappy|overcharg/.test(t)) {
+    need('Front desk', 'Complaint from ' + name, text, 'Handled', () => feed('Front desk', 'complaint handled'));
+    return "I'm sorry about this. I've passed it to the clinic owner, who will contact you.";
+  }
+  if (/timing|hours|open|address|location|where/.test(t)) return 'Dental Studioz is open 10 AM to 10 PM, closed on Sunday. Jai Shrikrishna Tower, Wright Town, Jabalpur. Phone 9039369215. Reply BOOK for a slot.';
+  if (/cancel/.test(t)) {
+    const a = mine(); if (!a) return "I don't see an upcoming appointment for this number.";
+    a.status = 'cancelled'; feed('Front desk', 'cancelled ' + name); offer(a.at);
+    return `Cancelled your appointment on ${when(a.at)}. Reply BOOK for a new time.`;
+  }
+  if (/book|appointment|visit|come|slot|check|tomorrow|today|kal/.test(t)) {
+    let list = slots(40);
+    if (/tomorrow|kal/.test(t)) { const d = new Date(Date.now() + DAY).toDateString(); const on = list.filter(x => new Date(x).toDateString() === d); if (on.length) list = on; }
+    db.choices[name] = list.slice(0, 3);
+    return 'Here are the next free slots:\n' + db.choices[name].map((s, i) => `${i + 1}. ${when(s)}`).join('\n') + '\nReply 1, 2 or 3.';
+  }
+  if (/price|cost|charge|fee|service|treatment|implant|denture/.test(t)) return "Dental Studioz offers dentures, dental implants, children's dentistry and general dental care. The dentist confirms the cost after an examination. Reply BOOK for a visit.";
+  need('Front desk', 'Message needs a person: ' + name, text, 'Replied', () => feed('Front desk', 'staff replied to ' + name));
+  return 'Thanks. Our team will reply soon. To book a visit, reply BOOK.';
+}
+function say(text) {
+  const name = $('who').value; if (!text.trim()) return;
+  db.chat.push({ name, text, out: false }); feed('Front desk', `${name} wrote "${text}"`);
+  draw();
+  setTimeout(() => { send(name, reply(name, text), 'Front desk'); draw(); }, 600);
+}
+function offer(at) {
+  const name = db.wait.includes('Kabir Khan') ? 'Kabir Khan' : db.wait[0];
+  if (!name) return feed('No-shows', 'nobody on the wait list');
+  db.offer = { name, at };
+  send(name, `Hi ${name.split(' ')[0]}, a slot just opened: ${when(at)}. Reply YES within 10 minutes to take it, or NO.`, 'No-shows');
+}
+
+const AGENTS = [
+  ['No-shows', 'Finds late patients and fills the chair', () => {
+    const late = db.appts.filter(a => a.status === 'booked' && a.at < Date.now() - 15 * 60000);
+    if (!late.length) return feed('No-shows', 'checked, nobody is late');
+    for (const a of late) { a.status = 'no-show'; feed('No-shows', a.name + ' is 20 minutes late'); send(a.name, `Hi ${a.name.split(' ')[0]}, we missed you today. Reply BOOK to choose a new time.`, 'No-shows'); offer(a.at); }
+  }],
+  ['Recalls', 'Reminds patients due for a check-up', () => {
+    const due = db.patients.filter(p => p.last < Date.now() - 180 * DAY && !p.recalled);
+    if (!due.length) return feed('Recalls', 'checked, nobody else is due');
+    for (const p of due) { p.recalled = true; send(p.name, `Hi ${p.name.split(' ')[0]}, it's been a while since your last visit to Dental Studioz. Time for a check-up? Reply BOOK to pick a time, or STOP to opt out.`, 'Recalls'); }
+  }],
+  ['Treatment plans', "Drafts a quote from the dentist's plan", () => {
+    if (db.done.plan) return feed('Treatment plans', 'the quote is already drafted');
+    db.done.plan = true;
+    need('Treatment plans', 'Quote for Arjun Nair', 'Dear Arjun,\nYour dentist has suggested: an implant for one missing tooth.\nQuote: ₹30,000 (sample amount)', 'Approve and send',
+      () => send('Arjun Nair', "Hi Arjun, we've emailed your plan and quote.", 'Treatment plans'));
+  }],
+  ['Reviews', 'Asks for feedback and flags complaints', () => {
+    if (db.done.review) return feed('Reviews', 'no new visits to ask about');
+    db.done.review = true;
+    send('Neha Gupta', 'Hi Neha, thank you for visiting Dental Studioz. How was it? Something wrong? Just reply here.', 'Reviews');
+    need('Reviews', 'Reply to a 2-star review ("I waited 40 minutes")', "Thank you for telling us. We're sorry. Please contact the clinic so we can make it right.", 'Mark as posted', () => feed('Reviews', 'reply posted'));
+  }],
+  ['Payments', 'Follows up unpaid bills', () => {
+    if (db.done.pay) return feed('Payments', 'reminder already sent today');
+    db.done.pay = true;
+    send('Meera Iyer', 'Reminder: invoice 1 of ₹1,500 is unpaid. You can pay at the front desk.', 'Payments');
+  }],
+  ['Clinic ops', 'Checks stock, sterilization and shifts', () => {
+    if (db.done.ops) return feed('Clinic ops', 'already checked today');
+    db.done.ops = true;
+    need('Clinic ops', `Reorder ${db.stock.item} (${db.stock.qty} left)`, 'Hello, please supply 10 x Masks (box). Thank you, Dental Studioz', 'Approve and send', () => feed('Clinic ops', 'order sent to supplier'));
+    need('Clinic ops', 'No sterilization logged today', '', 'Logged', () => feed('Clinic ops', 'sterilization logged'));
+  }]
+];
+
+function work(i, row) {
+  const [name, , run] = AGENTS[i];
+  const b = row.querySelector('button');
+  row.classList.add('busy'); b.disabled = true; b.textContent = 'Working…';
+  feed(name, 'working…');
+  const mine = out;
+  setTimeout(() => {
+    row.classList.remove('busy'); b.disabled = false; b.textContent = 'Run';
+    if (mine !== out) return; // "Start again" was pressed meanwhile
+    into(i, run); draw();
+  }, 800);
+}
+function decide(n, ok) {
+  const at = db.needs.indexOf(n); if (at < 0) return;
+  db.needs.splice(at, 1); n.state = ok ? 'Approved' : 'Rejected';
+  const i = out.findIndex(list => list.some(x => x.need === n));
+  const act = () => { feed('You', n.state.toLowerCase() + ': ' + n.title); if (ok) n.done(); };
+  i < 0 ? act() : into(i, act);
+  draw();
+}
+function choices(n) {
+  const row = el('div', null, 'row');
+  row.append(btn(n.label, () => decide(n, true), 'go'), btn('Reject', () => decide(n, false)));
+  return row;
+}
+function results() {
+  out.forEach((list, i) => {
+    const box = $('out' + i); box.replaceChildren();
+    for (const x of list) {
+      if (x.need) { const n = x.need; box.append(el('strong', n.title), el('p', n.body)); box.append(n.state ? el('p', n.state) : choices(n)); }
+      else if (x.to) box.append(el('div', `To ${x.to}: ${x.text}`, 'msg'));
+      else box.append(el('p', x.line));
+    }
+  });
+}
+
+function draw() {
+  const name = $('who').value;
+  const chat = $('chat'); chat.replaceChildren();
+  for (const m of db.chat.filter(m => m.name === name)) { const d = el('div', null, 'msg' + (m.out ? '' : ' in')); d.append(el('small', m.out ? 'Clinic' : name), m.text); chat.append(d); }
+  if (!chat.children.length) chat.append(el('p', 'No messages yet. Try "Ask to book".', 'mute'));
+  chat.scrollTop = chat.scrollHeight;
+  const needs = $('needs'); needs.replaceChildren();
+  if (!db.needs.length) needs.append(el('p', 'Nothing waiting. Run an agent.', 'mute'));
+  for (const n of db.needs) {
+    const d = el('div', null, 'item'); d.append(el('strong', n.title), el('p', n.body));
+    d.append(choices(n)); needs.append(d);
+  }
+  results();
+  const ap = $('appts'); ap.replaceChildren();
+  for (const a of [...db.appts].sort((x, y) => x.at - y.at)) ap.append(el('div', `${when(a.at)} · ${a.name} · ${a.status}`, 'item'));
+}
+
+function start() {
+  fresh(); $('feed').replaceChildren(); out = AGENTS.map(() => []);
+  $('who').replaceChildren(...db.patients.map(p => el('option', p.name)));
+  $('who').value = 'Arjun Nair';
+  feed('Ready', 'send a message or press Run');
+  draw();
+}
+AGENTS.forEach(([name, about], i) => {
+  const row = el('div', null, 'agent'), text = el('div');
+  text.append(el('strong', name), el('small', about));
+  const b = btn('Run', () => work(i, row), 'go'); b.setAttribute('aria-label', 'Run ' + name);
+  const box = el('div', null, 'out'); box.id = 'out' + i; box.setAttribute('aria-live', 'polite');
+  row.append(text, b); $('agents').append(row, box);
+});
+for (const [label, text] of [['Ask to book', 'I want to book an appointment tomorrow'], ['1', '1'], ['Timings?', 'What are your timings?'], ['YES', 'YES'], ['Cancel', 'CANCEL']]) $('chips').append(btn(label, () => say(text)));
+$('say').onsubmit = e => { e.preventDefault(); say($('text').value); $('text').value = ''; };
+$('who').onchange = draw;
+$('all').onclick = () => document.querySelectorAll('.agent').forEach((row, i) => { if (!row.querySelector('button').disabled) work(i, row); });
+$('reset').onclick = start;
+const tick = () => $('clock').textContent = new Date().toLocaleTimeString('en-IN');
+setInterval(tick, 1000); tick();
+start();
+</script>
+</body>
+</html>
